@@ -3,14 +3,14 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Landing from './pages/Landing.tsx'
 import Nac from './pages/Nac.tsx'
 import UseCases from './pages/UseCases.tsx'
-import BoundlessPage from './pages/Boundless.tsx'
+import ClaudePage from './pages/Claude.tsx'
 import Partners from './pages/Partners.tsx'
 import Resources from './pages/Resources.tsx'
 import Builder from './pages/Builder.tsx'
 
-function LegacyClaudeRedirect() {
+function LegacyBoundlessRedirect() {
   const { search, hash } = useLocation()
-  return <Navigate to={{ pathname: '/boundless', search, hash }} replace />
+  return <Navigate to={{ pathname: '/claude', search, hash }} replace />
 }
 
 function ScrollManager() {
@@ -36,8 +36,8 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/nac" element={<Nac />} />
         <Route path="/usecases" element={<UseCases />} />
-        <Route path="/boundless" element={<BoundlessPage />} />
-        <Route path="/claude" element={<LegacyClaudeRedirect />} />
+        <Route path="/claude" element={<ClaudePage />} />
+        <Route path="/boundless" element={<LegacyBoundlessRedirect />} />
         <Route path="/partners" element={<Partners />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/builder" element={<Builder />} />

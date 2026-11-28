@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { parseHTML } from 'linkedom'
 import App from '../src/App.tsx'
 
-const routes = ['/', '/nac', '/usecases', '/boundless', '/claude', '/partners', '/resources', '/builder']
+const routes = ['/', '/nac', '/usecases', '/claude', '/boundless', '/partners', '/resources', '/builder']
 const dash = /[-–—]/
 const routePath = /\/(nac|usecases|claude|boundless|partners|resources|builder)\b/
 

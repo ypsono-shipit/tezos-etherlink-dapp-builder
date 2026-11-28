@@ -47,7 +47,7 @@ function apiDev(): Plugin {
             packages: 'external',
           })
           const mod = await import(pathToFileURL(outfile).href + `?t=${Date.now()}`)
-          const kind = url.endsWith('partner-apply') ? 'partner' : 'boundless'
+          const kind = url.endsWith('partner-apply') ? 'partner' : 'claude'
           const result = await mod.handleApply(kind, body, req.socket.remoteAddress || 'local')
           res.statusCode = result.status
           res.setHeader('Content-Type', 'application/json')
