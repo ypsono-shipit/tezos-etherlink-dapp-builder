@@ -68,14 +68,14 @@ for (const file of helpers) {
 process.env.FORM_STORAGE = 'log'
 delete process.env.GOOGLE_SHEETS_CLAUDE_TAB
 const storage = await import(resolve(outDir, 'api/_lib/storage.js'))
-if (storage.CLAUDE_APPLICATIONS_TAB !== 'claude_applications' || storage.sheetTab('boundless') !== 'claude_applications') {
-  console.error('Boundless applications must keep writing to the claude_applications sheet tab')
+if (storage.CLAUDE_APPLICATIONS_TAB !== 'claude_applications' || storage.sheetTab('claude') !== 'claude_applications') {
+  console.error('Claude applications must keep writing to the claude_applications sheet tab')
   process.exit(1)
 }
 
 const application = {
   wallet: '0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed',
-  email: 'boundless-check@example.xyz',
+  email: 'claude-check@example.xyz',
   xHandle: 'tezbuilder',
   buildIdea: 'A MetaMask checkout for Michelson FA2 NFTs.',
   priorWork: 'A small token dApp.',
@@ -85,13 +85,13 @@ for (const file of ['api/boundless-apply.js', 'api/claude-apply.js']) {
   const mod = loaded.get(file)
   const ok = await call(mod, { ...application, email: file.includes('claude') ? 'alias-check@example.xyz' : application.email }, 'POST', '10.8.8.8')
   if (ok.code !== 200 || ok.payload?.ok !== true || !ok.payload?.id) {
-    console.error(`${file} did not accept a Boundless application`, ok)
+    console.error(`${file} did not accept a Claude application`, ok)
     process.exit(1)
   }
 }
 const saved = storage.readMemoryLog()
-if (saved.length !== 2 || saved.some((row) => row.kind !== 'boundless' || !row.boundless)) {
-  console.error('Boundless applications were not stored on the log adapter', saved)
+if (saved.length !== 2 || saved.some((row) => row.kind !== 'claude' || !row.claude)) {
+  console.error('Claude applications were not stored on the log adapter', saved)
   process.exit(1)
 }
 
