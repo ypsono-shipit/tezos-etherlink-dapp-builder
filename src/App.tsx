@@ -7,6 +7,7 @@ import ClaudePage from './pages/Claude.tsx'
 import Partners from './pages/Partners.tsx'
 import Resources from './pages/Resources.tsx'
 import Builder from './pages/Builder.tsx'
+import Builders from './pages/Builders.tsx'
 
 function LegacyBoundlessRedirect() {
   const { search, hash } = useLocation()
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/boundless" element={<LegacyBoundlessRedirect />} />
         <Route path="/partners" element={<Partners />} />
         <Route path="/resources" element={<Resources />} />
+        <Route path="/builders" element={<Builders />} />
         <Route path="/builder" element={<Builder />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

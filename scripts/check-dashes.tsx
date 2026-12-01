@@ -4,9 +4,9 @@ import { MemoryRouter } from 'react-router-dom'
 import { parseHTML } from 'linkedom'
 import App from '../src/App.tsx'
 
-const routes = ['/', '/nac', '/usecases', '/claude', '/boundless', '/partners', '/resources', '/builder']
+const routes = ['/', '/nac', '/usecases', '/claude', '/boundless', '/partners', '/resources', '/builders', '/builder']
 const dash = /[-–—]/
-const routePath = /\/(nac|usecases|claude|boundless|partners|resources|builder)\b/
+const routePath = /\/(nac|usecases|claude|boundless|partners|resources|builders|builder)\b/
 
 function dashExempt(el: Element | null): boolean {
   return Boolean(el?.closest('pre, code, .mono, [data-technical]'))

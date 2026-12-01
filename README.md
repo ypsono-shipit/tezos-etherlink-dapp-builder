@@ -12,6 +12,7 @@ The marketing site for the Tezos X Builders’ Club, plus the Tezos / Etherlink 
 | `/claude` | Claude perk application. `/boundless` redirects here. |
 | `/partners` | Partnership application |
 | `/resources` | Curated library |
+| `/builders` | Tezos X Builders’ Club |
 | `/builder` | Existing dApp Builder (install command, skill index) |
 
 `vercel.json` rewrites every non API path to `index.html` so deep links work. `/api/*` stays on the serverless functions.
@@ -26,7 +27,7 @@ npm run test:forms   # validation, honeypot, rate limit
 npm run preview
 ```
 
-`npm run check` fails if built or source files use a color outside black, grey, white, and blue, or if rendered copy contains a hyphen, en dash, em dash, or an in app route such as `/claude`. Technical values inside `code`, `pre`, or `.mono` may contain hyphens (URLs, addresses, package names). Button and link labels never show a route path.
+`npm run check` fails if built or source files use a color outside black, grey, white, and blue, or if rendered copy contains a hyphen, en dash, em dash, or an in app route such as `/claude`. Technical values inside `code`, `pre`, `.mono`, or `data-technical` may contain hyphens (URLs, addresses, package names, and compound terms). Button and link labels never show a route path.
 
 ## Forms
 
