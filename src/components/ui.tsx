@@ -303,7 +303,7 @@ export function Marketing({ title, children }: { title: string; children: ReactN
   useEffect(() => { document.title = title }, [title])
   return (
     <ToastProvider>
-      <div className="overflow-x-hidden pb-28 md:pb-0" data-page-title={title}>
+      <div id="page" className="overflow-x-hidden pb-28 md:pb-0" data-page-title={title}>
         <DesktopNav />
         <MobileHeader />
         <MobileTabs />
