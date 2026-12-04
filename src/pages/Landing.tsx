@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, Box, Copy, FileCode2, GitMerge, Hexagon, Monitor
 import { IDEAS } from '../data/ideas.ts'
 import { REPO, SKILL_INSTALL } from '../data/network.ts'
 import { IdeaCard } from '../components/ideas.tsx'
+import { JoinGate } from '../components/JoinGate.tsx'
 import { CopyButton, GithubIcon, Marketing, Ph, Wave } from '../components/ui.tsx'
 
 const SKILL_ROWS = [
@@ -18,6 +19,7 @@ export default function Landing() {
   const featured = IDEAS.filter((idea) => ['Tezos wallet calls EVM DeFi', 'Cross runtime swap router', 'Cross runtime flash arbitrage'].includes(idea.t))
   return (
     <Marketing title="Build on Tezos X | Builders’ Club">
+      <JoinGate />
       <section id="hero" className="relative min-h-[780px] md:min-h-[860px] flex items-center pb-36 md:pb-44">
         <Wave count={150} className="bottom-0 h-[120px] md:h-[170px] opacity-40 md:opacity-55" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
