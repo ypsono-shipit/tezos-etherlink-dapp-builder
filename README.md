@@ -22,12 +22,12 @@ The marketing site for the Tezos X Builders’ Club, plus the Tezos / Etherlink 
 ```bash
 npm install
 npm run dev          # site + local /api
-npm run build        # tsc, vite build, palette check, copy check
+npm run build        # tsc, vite build, palette check, copy check, lint
 npm run test:forms   # validation, honeypot, rate limit
 npm run preview
 ```
 
-`npm run check` fails if built or source files use a color outside black, grey, white, and blue, or if rendered copy contains a hyphen, en dash, em dash, or an in app route such as `/claude`. Technical values inside `code`, `pre`, `.mono`, or `data-technical` may contain hyphens (URLs, addresses, package names, and compound terms). Button and link labels never show a route path.
+`npm run check` fails if built or source files use a color outside black, grey, white, and blue, or if rendered copy contains a hyphen, en dash, em dash, or an in app route such as `/claude`. Technical values inside `code`, `pre`, `.mono`, or `data-technical` may contain hyphens (URLs, addresses, package names, and compound terms). Button and link labels never show a route path. The same command lints `src`, `api`, and `scripts` with the React hooks rules, and rejects a `document.title` write outside `usePageTitle`.
 
 ## Forms
 

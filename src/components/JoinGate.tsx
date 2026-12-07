@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { JoinSession, type CardState } from './joinGateEngine.ts'
 
@@ -41,7 +41,7 @@ function focusLanding() {
 }
 
 export function JoinGate() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => typeof document !== 'undefined' && !readJoined())
   const [fading, setFading] = useState(false)
   const [hideButton, setHideButton] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -56,9 +56,15 @@ export function JoinGate() {
   const runningRef = useRef(false)
   const reducedRef = useRef(false)
   const snapRef = useRef({ state: 'idle' as CardState, pulse: 0, uT: -1, time: 0 })
+  const focusAfterClose = useRef(false)
+  const closedRef = useRef(false)
 
-  useEffect(() => {
-    if (!readJoined()) setOpen(true)
+  const close = useCallback(() => {
+    if (closedRef.current) return
+    closedRef.current = true
+    remember()
+    focusAfterClose.current = true
+    setOpen(false)
   }, [])
 
   useEffect(() => {
@@ -120,11 +126,12 @@ export function JoinGate() {
     }
   }, [open])
 
-  function close() {
-    remember()
-    setOpen(false)
-    window.setTimeout(focusLanding, 0)
-  }
+  // Declared after the gate effect so `inert` is already gone when the heading takes focus.
+  useEffect(() => {
+    if (open || !focusAfterClose.current) return
+    focusAfterClose.current = false
+    focusLanding()
+  }, [open])
 
   function join() {
     if (runningRef.current) return
@@ -150,7 +157,6 @@ export function JoinGate() {
         }
         setStatus('You’re in. Welcome to the Tezos X Builders’ Club.')
         setFading(true)
-        window.setTimeout(close, 320)
         return
       }
       if (elapsed < JOIN) {
@@ -189,6 +195,12 @@ export function JoinGate() {
           event.preventDefault()
           if (!hideButton) buttonRef.current?.focus()
         }
+      }}
+      onTransitionEnd={(event) => {
+        if (!fading) return
+        if (event.target !== event.currentTarget) return
+        if (event.propertyName !== 'opacity') return
+        close()
       }}
       className={`fixed inset-0 z-[80] outline-none ${fading ? 'opacity-0 transition-opacity duration-300' : ''}`}
     >

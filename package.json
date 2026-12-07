@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && npm run check",
-    "check": "node scripts/check-palette.mjs && tsx scripts/check-dashes.tsx && node scripts/check-api-load.mjs",
+    "check": "node scripts/check-palette.mjs && tsx scripts/check-dashes.tsx && node scripts/check-api-load.mjs && node scripts/check-lint.mjs",
     "test:forms": "tsx scripts/test-forms.ts",
     "preview": "vite preview"
   },
@@ -26,11 +26,14 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.19",
     "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "linkedom": "^0.18.15",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.0",
     "tsx": "^4.23.15",
     "typescript": "^5.5.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^5.4.2"
   }
 }
