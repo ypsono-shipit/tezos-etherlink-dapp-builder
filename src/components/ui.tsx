@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Droplets, GitMerge, Home, Library, Lightbulb, Plus, Rocket, Handshake, Sparkles } from 'lucide-react'
+import { usePageTitle } from '../lib/usePageTitle.ts'
 import { addPreviewnet } from '../lib/wallet.ts'
 import { CHAIN_ID, FAUCET, MICHELSON_CHAIN } from '../data/network.ts'
 
@@ -121,11 +122,14 @@ const NAV = [
 function useActiveKey() {
   const { pathname } = useLocation()
   const [builder, setBuilder] = useState(false)
+  const [builderPath, setBuilderPath] = useState(pathname)
+  // Drop a stale builder highlight in the same render as the path change.
+  if (builderPath !== pathname) {
+    setBuilderPath(pathname)
+    setBuilder(false)
+  }
   useEffect(() => {
-    if (pathname !== '/') {
-      setBuilder(false)
-      return
-    }
+    if (pathname !== '/') return
     const section = document.getElementById('builder')
     if (!section) return
     const observer = new IntersectionObserver(
@@ -300,7 +304,7 @@ export function Footer() {
 }
 
 export function Marketing({ title, children }: { title: string; children: ReactNode }) {
-  useEffect(() => { document.title = title }, [title])
+  usePageTitle(title)
   return (
     <ToastProvider>
       <div id="page" className="overflow-x-hidden pb-28 md:pb-0" data-page-title={title}>
@@ -317,7 +321,7 @@ export function Marketing({ title, children }: { title: string; children: ReactN
 }
 
 export function FormPage({ title, backTo, children }: { title: string; backTo: string; children: ReactNode }) {
-  useEffect(() => { document.title = title }, [title])
+  usePageTitle(title)
   return (
     <ToastProvider>
       <div className="overflow-x-hidden pb-10" data-page-title={title}>
@@ -334,6 +338,6 @@ export function FormPage({ title, backTo, children }: { title: string; backTo: s
 }
 
 export function PageTitle({ title }: { title: string }) {
-  useEffect(() => { document.title = title }, [title])
+  usePageTitle(title)
   return <span className="sr-only" data-page-title={title}>{title}</span>
 }
